@@ -1,0 +1,171 @@
+So bash is a pretty cool way to do coding in my opinion and the following are some of the things I am starting to love as I use bash more and more. 
+
+
+
+#!/bin/bash    -----This is a shabang . Used to tell the terminal that this is a bash script. 
+
+
+############INFORMATION / WHEN YOU ARE LOST AND DONT KNOW HOW A COMMAND WORKS
+
+1. man 
+This command helps you get the manual for a command in terminal 
+```
+man cd - returns a manual on how to use the cd command
+```
+
+2. help 
+This command returns a shorter form guide on how to use a command compared to man command 
+```
+help cd - returns a shortform manual on how to use the cd command
+```
+
+
+
+#############NAVIGATION IN THE TERMINAL
+1. pwd 
+This prints your current working directory 
+
+2. cd 
+This is used to change your current working directory 
+```
+cd ~ --this goes to the home directory
+```
+3. ls
+This prints the contents of a given directory 
+
+4. ls -l 
+This prints the contents of a given directory whilst showing file permissions and groups . (Useful when changing permissions for files)
+
+NB: ls can be used with wild cards to return specific things aswell. 
+```
+ls S*  --this will search the directory and return only values/files that start with a S
+ls [CS]*  --this returns an file or folder that begins with a C or S.
+ls *.txt --this returns all files with the txt extension
+ls *. ?? --this returns all files with extensions that have 2character. To search for 3 just make the ?s 3.
+ls [[:upper:]]*  --this returns files or folders that begin with upper case characters
+ls [[:lower:]]*  --this returns files or folders that begin with lower case characters
+```
+
+
+#############CREATION AND DESTRUCTION 
+1. touch 
+This is used to create a file
+```
+touch elijah.py --creates a python file called elijah 
+```
+2. mkdir 
+This is used to make directories 
+```
+mkdir jimmy_cooks -this creates a folder called jimmy_cooks
+```
+3. rm 
+This is used to remove a file from the computer system 
+
+4. rmdir 
+This is used to remove a folder from a computer system.
+
+
+###########FILE HANDLING 
+1. cat 
+This is used to see the contents of a file 
+```
+cat elijah.txt -creates a viewing window in the terminal for you to see the contents of the file
+```
+2. > 
+This is a file redirection command . Used to direct the output stream or input stream of the terminal to a destination file or folder 
+```
+ls -l > output.txt --this command will pipe the output of the ls -l command and place it in the output.txt file 
+```
+3. >>
+This command is used when appending output into a file 
+```
+ls -l >> output.txt --this will just append any output from the ls -l command into the output.txt file without removeing already present data like the > operand would . 
+```
+
+NB: You can chain redirection of error logs and output in one command to an output file using a file descriptor (2> for standard errors and &1 for output)
+```
+ls -l >> output.txt 2>&1
+```
+
+4. less 
+This command is used when reading files to get a customised viewing window (vim editor in terminal) that shows you part of the file. This is used when you just wanna see abit of the file without seeing the whole thing in terminal aat once but you are able to like scroll or jump to sections. 
+```
+less Elijah.txt 
+```
+5. more 
+This shows all the contents of the file in a customised viewing window that is scrollable . 
+Used when the file is large but you still want to see most of it at once in terminal. 
+```
+more Elijah.txt
+```
+6. head
+Just like the pandas command , the head command shows you the first 5 rows of your file. 
+It can be customised with the -n flag to specify how many rows you want to see displayed in the terminal. 
+```
+head Elijah.txt
+```
+7. tail
+This command shows you the last 5 rows of your file. 
+It can be customised with the -n arg to specify how many rows you want to see displayed in the terminal 
+```
+tail Elijah.txt
+```
+8. grep 
+This command allows you to search a file or folder for something . This can be a file name , folder name, syntax e.t.c. It's a really helpful tool to use when your folder contains alot of files and you are looking for specific ones 
+
+NB: This command allows you to use wildcard characters 
+```
+grep "cool" Elijah.txt --this command will search in Elijah.txt for any lines that have the word cool
+grep "that"* Elijah.txt --this command will return all lines that start with the word that
+
+----- SEE USE OF WILDCARDS WITH LS FOR MORE IDEAS -----------
+```
+
+
+9. tree
+This command shows you the directory structure from all the way from the current working directory. Shows you all the nested directories in current working directory 
+```
+tree
+```
+10.whereis
+This command allows us to locate where exactly a given command is located in our computer. This returns the location of the binary file and the man file in the computer for the given command. 
+```
+whereis python3
+```
+11. which
+This works like the whereis command but only returns executables locations in the system. 
+```
+which python
+```
+
+###########CHAINING COMMANDS 
+1. | 
+This allows us to combine multiple commands in one line. Most use cases is chainging the output of the first command and redirecting it to a second command in another stream. 
+```
+cat Elijah.txt | say --this will read the file Elijah.txt and the say command will read the output in terminal
+```
+
+2. chmod 
+This allows us to change the permissions of a given file from read, write and execute .Each file has an owner and group and other. hence why when we run the ls -l command we get something like this : -rw-r--r--@ 1 thegreatday21  staff  7839 Jul
+- In this case the - stands for file (d for directory) , the first position has rw(meaning the file has read and write for the owner), second position has r meaning the group only has read and so does the others.
+
+owner			group 			others
+read write execute 	read write execute	read write execute
+4     2     1            4    2     1            4    2     1
+
+if i wanted to make a file have allpermissions for all users and groups plus others on my device
+```
+chmod 777 elijah.txt   --this makes elijah.txt full fledged for all users.
+```
+Simpler syntax for making the file executable for the owner 
+```
+chmod +x elijah.txt --makes elijah.txt executable for the owner only (-rwx-r-r-)
+```
+
+NB: Only the owner has permission to change the file permissions. 
+chown - can be used to change the owner of a file.
+chgrp - can be used to change the group of a file.
+chmod - can be used to change the permissions of a file. 	
+
+
+
